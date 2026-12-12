@@ -125,6 +125,51 @@
     .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
     .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:30;background:#14221c;border:1px solid rgba(0,215,160,.3);color:#c5f6e5;padding:12px 16px;border-radius:12px;font-size:11px;transition:.25s;box-shadow:var(--shadow)}
     .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    .network-shell{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:stretch}
+    .network-form{display:grid;gap:13px}
+    .network-label{display:block;color:#e4eee8;font-size:12px;font-weight:700}
+    .network-input-wrap{display:flex;align-items:center;gap:10px;border:1px solid rgba(0,215,160,.28);background:rgba(255,255,255,.035);border-radius:13px;padding:0 14px}
+    .network-input-prefix{color:var(--green);font-weight:800;font-size:16px}
+    .network-input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:14px;padding:15px 0}
+    .network-input::placeholder{color:#71827a}
+    .network-upload-box{border:1px dashed rgba(0,215,160,.28);background:rgba(0,215,160,.035);border-radius:15px;padding:15px}
+    .network-upload-box p{font-size:11px;color:#91a39a;line-height:1.7;margin:6px 0 12px}
+    .network-file{display:block;width:100%;font-size:11px;color:#b9c9c1}
+    .network-file::file-selector-button{border:1px solid rgba(0,215,160,.3);background:rgba(0,215,160,.09);color:#9bf0d4;border-radius:9px;padding:9px 11px;margin-right:10px;cursor:pointer;font:inherit}
+    .network-file-status{display:block;margin-top:9px;color:#7e9187;font-size:10px;overflow-wrap:anywhere}
+    .network-consent{display:flex;align-items:flex-start;gap:9px;color:#9eafa6;font-size:10px;line-height:1.6}
+    .network-consent input{accent-color:var(--green);margin:2px 0 0;flex:0 0 auto}
+    .network-form-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .network-form-actions .button{flex:1}
+    .network-message{min-height:18px;margin:0;color:#8af5d2;font-size:11px;line-height:1.5}
+    .network-message.error{color:#f0b58c}
+    .network-empty{min-height:270px;display:grid;place-items:center;text-align:center;padding:26px;border:1px dashed rgba(255,255,255,.1);border-radius:16px;color:#82938a}
+    .network-empty-icon{width:54px;height:54px;margin:0 auto 13px;border:1px solid rgba(0,215,160,.25);background:rgba(0,215,160,.07);color:var(--green);border-radius:17px;display:grid;place-items:center;font-size:24px}
+    .network-empty strong{display:block;color:#dce9e2;font-size:13px;margin-bottom:5px}
+    .network-empty p{max-width:300px;margin:0 auto;font-size:11px;line-height:1.7}
+    .network-result{display:grid;gap:16px}
+    .network-profile-summary,.network-selected-card{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);border-radius:15px;min-width:0}
+    .network-avatar{width:52px;height:52px;flex:0 0 auto;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(0,215,160,.22),rgba(0,215,160,.04));border:1px solid rgba(0,215,160,.3);color:#a2f6d9;font-weight:800;font-size:16px;letter-spacing:.04em}
+    .network-avatar.selected{width:58px;height:58px;border-radius:19px;background:linear-gradient(145deg,rgba(213,185,120,.2),rgba(0,215,160,.08));border-color:rgba(213,185,120,.3);color:#f0d9a1}
+    .network-overline{display:block;color:#81948a;font-size:9px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+    .network-profile-summary h3,.network-selected-card h3{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.25;margin:0 0 4px;overflow-wrap:anywhere}
+    .network-profile-summary p,.network-selected-card p{margin:0;color:#8fa198;font-size:10px;line-height:1.55}
+    .network-divider{height:1px;background:var(--line)}
+    .network-selected-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .network-selected-heading strong{font-size:12px}
+    .network-selected-heading span{font-size:9px;color:#8af5d2;letter-spacing:.1em;text-transform:uppercase}
+    .network-selected-copy{min-width:0;flex:1}
+    .network-selected-copy h3{font-size:18px}
+    .network-selected-meta{font-size:10px;color:#7f9188;margin-top:5px}
+    .network-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .network-actions .button{flex:1}
+    .network-privacy-note{border:1px solid rgba(0,215,160,.16);background:rgba(0,215,160,.045);border-radius:12px;padding:12px;color:#91a79b;font-size:10px;line-height:1.7;margin:0}
+    .network-privacy-note strong{color:#a5f2d7}
+    .network-help{font-size:10px;color:#7d9086;line-height:1.7;margin:0}
+    @media(max-width:850px){.network-shell{grid-template-columns:1fr}}
+    @media(max-width:620px){.network-form-actions,.network-actions{display:grid;grid-template-columns:1fr}.network-profile-summary,.network-selected-card{padding:12px;gap:11px}.network-avatar{width:46px;height:46px;border-radius:14px}.network-avatar.selected{width:50px;height:50px}.network-empty{min-height:220px}}
+
     @media(max-width:850px){.nav{display:none}.hero{grid-template-columns:1fr;gap:35px;padding:58px 0}.hero-visual{margin:0 auto;max-width:410px}.dashboard{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:28px}.section{padding:56px 0}}
     @media(max-width:620px){.shell{width:min(100% - 28px,1160px)}.topbar{height:70px}.status-pill{font-size:8px;padding:7px 9px}.brand{font-size:12px}.brand-mark{width:34px;height:34px}.hero{padding:48px 0 55px}.hero h1{font-size:43px}.hero-copy{font-size:14px}.hero-buttons .button{flex:1}.floating-note{right:-4px;bottom:18px}.section-head{display:block}.section-desc{margin-top:12px}.stats{grid-template-columns:1fr;gap:10px}.stat{min-height:auto;padding:16px 18px}.stat-value{font-size:27px}.event{grid-template-columns:105px 1fr;gap:12px;padding:10px}.event-photo{height:128px}.event h4{font-size:14px}.event p{font-size:10px}.event-time{width:100%}.panel{padding:16px}.feature-grid{grid-template-columns:1fr}.truth-grid{grid-template-columns:1fr}.cta{display:block;padding:25px}.cta .button{margin-top:20px;width:100%}footer{display:block;line-height:2}.modal-backdrop{padding:10px}.modal-intro{grid-template-columns:100px 1fr;gap:12px}.modal-intro img{width:100px;height:100px}.modal-body{padding:15px}.modal-head{padding:16px}.detail-grid{grid-template-columns:1fr 1fr}.detail{padding:11px}.detail strong{font-size:11px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
@@ -137,7 +182,7 @@
       <span>KOBRA PROTECT<small>PRIVACIDADE DIGITAL</small></span>
     </a>
     <nav class="nav" aria-label="Navegação principal">
-      <a href="#painel">Painel</a><a href="#recursos">Recursos</a><a href="#transparencia">Como funciona</a>
+      <a href="#painel">Painel</a><a href="#rede">Network Scan</a><a href="#recursos">Recursos</a><a href="#transparencia">Como funciona</a>
     </nav>
     <div class="top-actions"><span class="status-pill"><i class="dot"></i> PRÉVIA INTERATIVA</span></div>
   </header>
@@ -164,6 +209,75 @@
           <img src="/assets/alerta-privacidade.webp" alt="Exemplo visual de alerta de captura de tela do KOBRA PROTECT">
         </div>
         <div class="floating-note"><strong><i class="dot"></i> Evento sinalizado</strong>Uma captura foi reportada no app de demonstração</div>
+      </div>
+    </section>
+
+
+    <section class="shell section" id="rede">
+      <div class="section-head">
+        <div><div class="section-kicker">KOBRA NETWORK SCAN</div><h2>Descubra quem faz parte da sua rede.</h2></div>
+        <p class="section-desc">Digite um @ para personalizar a experiência. Para sortear uma pessoa que você realmente segue, importe sua lista oficial do Instagram. O arquivo é processado localmente no seu navegador.</p>
+      </div>
+      <div class="network-shell">
+        <section class="panel">
+          <div class="panel-title"><h3>Iniciar análise de rede</h3><span class="demo-tag">PRIVACIDADE LOCAL</span></div>
+          <form class="network-form" id="networkForm">
+            <label class="network-label" for="networkHandle">Seu @ do Instagram</label>
+            <div class="network-input-wrap">
+              <span class="network-input-prefix">@</span>
+              <input class="network-input" id="networkHandle" name="handle" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="seuusuario" aria-describedby="networkHandleHelp" required>
+            </div>
+            <p class="network-help" id="networkHandleHelp">Use seu próprio perfil ou um perfil que você tenha autorização para analisar. A prévia do @ digitado não consulta nem verifica o Instagram.</p>
+            <div class="network-upload-box">
+              <label class="network-label" for="followingFile">Importar lista de pessoas que você segue <span style="color:#8af5d2;font-weight:500">(opcional)</span></label>
+              <p>Envie o arquivo <strong>following.json</strong> ou <strong>following.html</strong> extraído de “Baixar suas informações” no Instagram. Também aceitamos CSV ou TXT simples. Não envie o ZIP inteiro.</p>
+              <input class="network-file" id="followingFile" type="file" accept=".json,.html,.htm,.csv,.txt,application/json,text/html,text/csv">
+              <span class="network-file-status" id="followingFileStatus">Nenhum arquivo selecionado · até 5 MB</span>
+            </div>
+            <label class="network-consent"><input id="networkConsent" type="checkbox"><span>Confirmo que a lista importada é minha ou que tenho autorização para utilizá-la. Entendo que o sorteio mostrará apenas um perfil da lista fornecida.</span></label>
+            <div class="network-form-actions">
+              <button class="button button-primary" type="submit">Explorar minha rede <span aria-hidden="true">↗</span></button>
+              <button class="button button-ghost" type="button" id="clearNetwork">Limpar dados</button>
+            </div>
+            <p class="network-message" id="networkMessage" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="panel" aria-live="polite">
+          <div class="panel-title"><h3>Resultado do Network Scan</h3><span class="demo-tag" id="networkModeBadge">AGUARDANDO</span></div>
+          <div class="network-empty" id="networkEmpty">
+            <div>
+              <div class="network-empty-icon" aria-hidden="true">◎</div>
+              <strong>Sua rede começa aqui</strong>
+              <p>Digite um @ e inicie a demonstração. Importe sua lista para sortear um perfil real da sua própria exportação.</p>
+            </div>
+          </div>
+          <div class="network-result" id="networkResult" hidden>
+            <div class="network-profile-summary">
+              <div class="network-avatar" id="networkInitials">K</div>
+              <div><span class="network-overline">PERFIL INFORMADO</span><h3 id="networkHandlePreview">@seuusuario</h3><p>Identificador digitado · sem consulta externa</p></div>
+            </div>
+            <div class="network-divider"></div>
+            <div class="network-selected-heading"><strong>Contato selecionado</strong><span id="networkSelectionType">SIMULAÇÃO</span></div>
+            <div class="network-selected-card">
+              <div class="network-avatar selected" id="networkSelectedInitials">01</div>
+              <div class="network-selected-copy">
+                <span class="network-overline">PERFIL SORTEADO</span>
+                <h3 id="networkSelectedHandle">@contato.demo_01</h3>
+                <p id="networkSelectedDescription">Perfil fictício de demonstração</p>
+                <div class="network-selected-meta" id="networkSelectedMeta">Aguardando sorteio</div>
+              </div>
+            </div>
+            <div class="network-actions">
+              <a class="button button-ghost" id="networkOpenProfile" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir perfil no Instagram ↗</a>
+              <button class="button button-primary" type="button" id="networkRespin">Sortear outro</button>
+            </div>
+            <p class="network-privacy-note" id="networkResultNote"><strong>Privacidade:</strong> os dados importados são processados apenas neste navegador.</p>
+          </div>
+        </section>
+      </div>
+      <div class="truth-grid" style="margin-top:16px">
+        <article class="truth good"><h3>Com sua lista exportada</h3><p>O KOBRA sorteia um perfil presente no arquivo que você escolheu. O resultado reflete a data da exportação, não uma consulta ao vivo.</p></article>
+        <article class="truth limit"><h3>Sem lista importada</h3><p>Mostramos uma demonstração com perfis fictícios. Nunca afirmamos que essas contas seguem, conhecem ou interagiram com o @ informado.</p></article>
       </div>
     </section>
 
@@ -301,6 +415,214 @@
           showToast('Prévia visual: este controle ainda não altera as configurações do dispositivo.');
         });
       });
+
+      var networkForm = document.getElementById('networkForm');
+      if (networkForm) {
+        var networkInput = document.getElementById('networkHandle');
+        var followingFile = document.getElementById('followingFile');
+        var followingFileStatus = document.getElementById('followingFileStatus');
+        var networkConsent = document.getElementById('networkConsent');
+        var networkMessage = document.getElementById('networkMessage');
+        var networkResult = document.getElementById('networkResult');
+        var networkEmpty = document.getElementById('networkEmpty');
+        var networkModeBadge = document.getElementById('networkModeBadge');
+        var networkImportedHandles = [];
+        var networkCurrentHandle = '';
+        var networkCurrentMode = 'demo';
+        var networkSourceName = '';
+        var networkDemoHandles = ['contato.demo_01','rede.exemplo_02','perfil.teste_03','amostra.kobra_04','usuario.demo_05'];
+
+        function cleanNetworkHandle(value) {
+          var raw = String(value || '').trim();
+          var urlMatch = raw.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+          if (urlMatch) raw = urlMatch[1];
+          raw = raw.replace(/^@/, '').replace(/[/?#].*$/, '').trim().toLowerCase();
+          if (!/^[a-z0-9._]{1,30}$/.test(raw)) return '';
+          if (['username','user_name','title','value','instagram'].indexOf(raw) !== -1) return '';
+          return raw;
+        }
+
+        function parseFollowingExport(sourceText, fileName) {
+          var handles = [];
+          function addCandidate(value) {
+            var candidate = cleanNetworkHandle(value);
+            if (candidate && handles.indexOf(candidate) === -1) handles.push(candidate);
+          }
+          var lowerName = String(fileName || '').toLowerCase();
+          if (lowerName.endsWith('.json') || /^\s*[\[{]/.test(sourceText)) {
+            var parsed = JSON.parse(sourceText);
+            function walk(node, key) {
+              if (Array.isArray(node)) {
+                if (key && key.toLowerCase().indexOf('following') !== -1) {
+                  node.forEach(function(item) {
+                    if (item && typeof item === 'object') {
+                      addCandidate(item.title);
+                      addCandidate(item.href);
+                      if (Array.isArray(item.string_list_data)) {
+                        item.string_list_data.forEach(function(part) {
+                          if (part) {
+                            addCandidate(part.value);
+                            addCandidate(part.href);
+                          }
+                        });
+                      }
+                    } else {
+                      addCandidate(item);
+                    }
+                  });
+                }
+                node.forEach(function(item) { walk(item, key); });
+              } else if (node && typeof node === 'object') {
+                Object.keys(node).forEach(function(childKey) { walk(node[childKey], childKey); });
+              } else if (typeof node === 'string' && key && (key === 'value' || key === 'href')) {
+                addCandidate(node);
+              }
+            }
+            walk(parsed, '');
+          } else if (lowerName.endsWith('.html') || lowerName.endsWith('.htm') || /<a[\s>]/i.test(sourceText)) {
+            var documentData = new DOMParser().parseFromString(sourceText, 'text/html');
+            documentData.querySelectorAll('a[href]').forEach(function(anchor) {
+              addCandidate(anchor.getAttribute('href'));
+              addCandidate(anchor.textContent);
+            });
+          } else {
+            sourceText.split(/\r?\n/).forEach(function(line) {
+              line.split(/[,\t;]/).forEach(function(field) {
+                addCandidate(field.replace(/^["']|["']$/g, ''));
+              });
+            });
+          }
+          return handles;
+        }
+
+        function networkRandomIndex(length) {
+          if (window.crypto && window.crypto.getRandomValues) {
+            var randomBuffer = new Uint32Array(1);
+            window.crypto.getRandomValues(randomBuffer);
+            return randomBuffer[0] % length;
+          }
+          return Math.floor(Math.random() * length);
+        }
+
+        function initialsForHandle(handle) {
+          var parts = String(handle || '').split(/[._]/).filter(Boolean);
+          if (parts.length > 1) return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+          return String(handle || 'K').slice(0, 2).toUpperCase();
+        }
+
+        function showNetworkResult(handle, list, mode) {
+          if (!list || !list.length) return;
+          var index = networkRandomIndex(list.length);
+          var selectedHandle = list[index];
+          networkCurrentHandle = handle;
+          networkCurrentMode = mode;
+          document.getElementById('networkHandlePreview').textContent = '@' + handle;
+          document.getElementById('networkInitials').textContent = initialsForHandle(handle);
+          document.getElementById('networkSelectedInitials').textContent = initialsForHandle(selectedHandle);
+          document.getElementById('networkSelectedHandle').textContent = '@' + selectedHandle;
+          var openProfile = document.getElementById('networkOpenProfile');
+          var note = document.getElementById('networkResultNote');
+          var selectionType = document.getElementById('networkSelectionType');
+          var description = document.getElementById('networkSelectedDescription');
+          var meta = document.getElementById('networkSelectedMeta');
+          if (mode === 'imported') {
+            networkModeBadge.textContent = 'LISTA IMPORTADA';
+            selectionType.textContent = 'LISTA LOCAL';
+            description.textContent = 'Encontrado na lista que você importou';
+            meta.textContent = 'Seleção ' + (index + 1) + ' de ' + list.length + ' · ' + networkSourceName;
+            openProfile.href = 'https://www.instagram.com/' + encodeURIComponent(selectedHandle) + '/';
+            openProfile.hidden = false;
+            note.innerHTML = '<strong>Privacidade:</strong> sorteio feito neste navegador a partir de sua exportação. A lista não foi enviada ao KOBRA PROTECT. O resultado pode estar desatualizado em relação ao Instagram.';
+          } else {
+            networkModeBadge.textContent = 'SIMULAÇÃO';
+            selectionType.textContent = 'PERFIL FICTÍCIO';
+            description.textContent = 'Contato fictício usado somente para demonstrar a experiência';
+            meta.textContent = 'Amostra demonstrativa · não pertence à sua rede';
+            openProfile.hidden = true;
+            openProfile.removeAttribute('href');
+            note.innerHTML = '<strong>Importante:</strong> esta conta é fictícia e não representa alguém seguido por @' + handle + '. Para sortear um contato real da sua lista, importe sua exportação do Instagram.';
+          }
+          networkEmpty.hidden = true;
+          networkResult.hidden = false;
+          document.getElementById('networkRespin').textContent = mode === 'imported' ? 'Sortear outro contato' : 'Sortear outro exemplo';
+        }
+
+        followingFile.addEventListener('change', function() {
+          var file = followingFile.files && followingFile.files[0];
+          followingFileStatus.textContent = file ? file.name + ' · ' + (file.size / 1024).toFixed(1) + ' KB' : 'Nenhum arquivo selecionado · até 5 MB';
+          networkMessage.textContent = '';
+          networkMessage.classList.remove('error');
+        });
+
+        networkForm.addEventListener('submit', async function(event) {
+          event.preventDefault();
+          networkMessage.classList.remove('error');
+          var handle = cleanNetworkHandle(networkInput.value);
+          if (!handle) {
+            networkMessage.textContent = 'Digite um @ válido do Instagram, sem espaços.';
+            networkMessage.classList.add('error');
+            networkInput.focus();
+            return;
+          }
+          var file = followingFile.files && followingFile.files[0];
+          if (file) {
+            if (!networkConsent.checked) {
+              networkMessage.textContent = 'Confirme que você tem autorização para usar a lista importada.';
+              networkMessage.classList.add('error');
+              return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+              networkMessage.textContent = 'O arquivo ultrapassa o limite de 5 MB. Escolha somente following.json ou following.html.';
+              networkMessage.classList.add('error');
+              return;
+            }
+            try {
+              var sourceText = await file.text();
+              var imported = parseFollowingExport(sourceText, file.name).filter(function(item) { return item !== handle; });
+              if (!imported.length) {
+                throw new Error('Não encontramos perfis nessa lista. Escolha o arquivo following.json ou following.html da exportação do Instagram.');
+              }
+              networkImportedHandles = imported;
+              networkSourceName = file.name;
+              showNetworkResult(handle, networkImportedHandles, 'imported');
+              networkMessage.textContent = imported.length + ' perfis encontrados. Sorteio concluído localmente.';
+            } catch (error) {
+              networkMessage.textContent = error && error.message ? error.message : 'Não foi possível ler esse arquivo. Confira o formato e tente novamente.';
+              networkMessage.classList.add('error');
+              return;
+            }
+          } else {
+            networkImportedHandles = [];
+            networkSourceName = '';
+            showNetworkResult(handle, networkDemoHandles, 'demo');
+            networkMessage.textContent = 'Demonstração personalizada pronta. Importe sua lista para sortear alguém que você realmente segue.';
+          }
+        });
+
+        document.getElementById('networkRespin').addEventListener('click', function() {
+          if (networkCurrentMode === 'imported' && networkImportedHandles.length) {
+            showNetworkResult(networkCurrentHandle, networkImportedHandles, 'imported');
+          } else if (networkCurrentHandle) {
+            showNetworkResult(networkCurrentHandle, networkDemoHandles, 'demo');
+          }
+        });
+
+        document.getElementById('clearNetwork').addEventListener('click', function() {
+          networkImportedHandles = [];
+          networkSourceName = '';
+          networkCurrentHandle = '';
+          networkCurrentMode = 'demo';
+          followingFile.value = '';
+          networkConsent.checked = false;
+          followingFileStatus.textContent = 'Nenhum arquivo selecionado · até 5 MB';
+          networkMessage.textContent = 'Dados importados e resultado removidos desta sessão do navegador.';
+          networkMessage.classList.remove('error');
+          networkResult.hidden = true;
+          networkEmpty.hidden = false;
+          networkModeBadge.textContent = 'AGUARDANDO';
+        });
+      }
+
     })();
   </script>
 </body>
