@@ -231,9 +231,9 @@
             <p class="network-help" id="networkHandleHelp">Informe o perfil que deseja visualizar.</p>
             <div class="network-upload-box">
               <label class="network-label" for="followingFile">Lista de pessoas que segue</label>
-              <p>Selecione o arquivo <strong>following.json</strong> ou <strong>following.html</strong> da exportação do Instagram.</p>
-              <input class="network-file" id="followingFile" type="file" accept=".json,.html,.htm,.csv,.txt,application/json,text/html,text/csv">
-              <span class="network-file-status" id="followingFileStatus">Nenhum arquivo selecionado · até 5 MB</span>
+              <p>Envie o ZIP da exportação do Instagram sem descompactar. Também aceitamos <strong>following.json</strong> ou <strong>following.html</strong>. Na exportação, selecione apenas “Seguidores e seguindo” e formato JSON.</p>
+              <input class="network-file" id="followingFile" type="file" accept=".zip,.json,.html,.htm,.csv,.txt,application/zip,application/json,text/html,text/csv">
+              <span class="network-file-status" id="followingFileStatus">Nenhum arquivo selecionado · até 100 MB</span>
             </div>
             <label class="network-consent"><input id="networkConsent" type="checkbox"><span>Confirmo que tenho autorização para utilizar esta lista.</span></label>
             <div class="network-form-actions">
@@ -442,36 +442,46 @@
             var candidate = cleanNetworkHandle(value);
             if (candidate && handles.indexOf(candidate) === -1) handles.push(candidate);
           }
-          var lowerName = String(fileName || '').toLowerCase();
-          if (lowerName.endsWith('.json') || /^\s*[\[{]/.test(sourceText)) {
-            var parsed = JSON.parse(sourceText);
-            function collectFollowing(node) {
-              if (!node || typeof node !== 'object') return;
-              Object.keys(node).forEach(function(key) {
-                var child = node[key];
-                if (/following/i.test(key) && Array.isArray(child)) {
-                  child.forEach(function(item) {
-                    if (item && typeof item === 'object') {
-                      addCandidate(item.title);
-                      addCandidate(item.href);
-                      if (Array.isArray(item.string_list_data)) {
-                        item.string_list_data.forEach(function(part) {
-                          if (part) {
-                            addCandidate(part.value);
-                            addCandidate(part.href);
-                          }
-                        });
-                      }
-                    } else {
-                      addCandidate(item);
-                    }
-                  });
-                } else {
-                  collectFollowing(child);
+          function addRecord(item) {
+            if (typeof item === 'string') {
+              addCandidate(item);
+              return;
+            }
+            if (!item || typeof item !== 'object') return;
+            addCandidate(item.title);
+            addCandidate(item.href);
+            if (Array.isArray(item.string_list_data)) {
+              item.string_list_data.forEach(function(part) {
+                if (part) {
+                  addCandidate(part.value);
+                  addCandidate(part.href);
                 }
               });
             }
-            collectFollowing(parsed);
+          }
+          var lowerName = String(fileName || '').toLowerCase();
+          if (lowerName.endsWith('.json') || /^\s*[\[{]/.test(sourceText)) {
+            var parsed = JSON.parse(sourceText);
+            function collectFollowing(node, key) {
+              if (!node || typeof node !== 'object') return;
+              if (Array.isArray(node)) {
+                if (/following/i.test(key || '') || /^following(?:_\d+)?\.json$/i.test(lowerName.split('/').pop())) {
+                  node.forEach(addRecord);
+                  return;
+                }
+                node.forEach(function(child) { collectFollowing(child, key); });
+                return;
+              }
+              Object.keys(node).forEach(function(childKey) {
+                var child = node[childKey];
+                if (/following/i.test(childKey) && Array.isArray(child)) {
+                  child.forEach(addRecord);
+                } else {
+                  collectFollowing(child, childKey);
+                }
+              });
+            }
+            collectFollowing(parsed, '');
           } else if (lowerName.endsWith('.html') || lowerName.endsWith('.htm') || /<a[\s>]/i.test(sourceText)) {
             var documentData = new DOMParser().parseFromString(sourceText, 'text/html');
             documentData.querySelectorAll('a[href]').forEach(function(anchor) {
@@ -486,6 +496,115 @@
             });
           }
           return handles;
+        }
+
+        async function extractZipEntry(zipBytes, entry) {
+          var view = new DataView(zipBytes);
+          var localOffset = entry.localOffset;
+          if (localOffset + 30 > zipBytes.byteLength || view.getUint32(localOffset, true) !== 0x04034b50) {
+            throw new Error('O ZIP contém um arquivo interno inválido.');
+          }
+          var localNameLength = view.getUint16(localOffset + 26, true);
+          var localExtraLength = view.getUint16(localOffset + 28, true);
+          var dataStart = localOffset + 30 + localNameLength + localExtraLength;
+          var dataEnd = dataStart + entry.compressedSize;
+          if (dataEnd > zipBytes.byteLength || dataStart < localOffset) {
+            throw new Error('O arquivo interno está incompleto ou corrompido.');
+          }
+          var compressed = zipBytes.slice(dataStart, dataEnd);
+          var content;
+          if (entry.method === 0) {
+            content = compressed;
+          } else if (entry.method === 8) {
+            if (typeof DecompressionStream === 'undefined') {
+              throw new Error('Seu navegador não oferece suporte à leitura segura deste ZIP. Atualize o navegador ou envie following.json.');
+            }
+            try {
+              var stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+              content = await new Response(stream).arrayBuffer();
+            } catch (error) {
+              throw new Error('Não foi possível descompactar a lista. Baixe novamente o ZIP do Instagram e tente outra vez.');
+            }
+          } else {
+            throw new Error('O ZIP usa um método de compactação ainda não suportado.');
+          }
+          if (content.byteLength !== entry.uncompressedSize) {
+            throw new Error('A lista dentro do ZIP está incompleta. Baixe novamente a exportação.');
+          }
+          return new TextDecoder('utf-8').decode(content);
+        }
+
+        async function parseFollowingZip(file) {
+          var zipBytes = await file.arrayBuffer();
+          var view = new DataView(zipBytes);
+          var minimumOffset = Math.max(0, zipBytes.byteLength - 65557);
+          var endRecord = -1;
+          for (var cursor = zipBytes.byteLength - 22; cursor >= minimumOffset; cursor--) {
+            if (view.getUint32(cursor, true) === 0x06054b50) {
+              endRecord = cursor;
+              break;
+            }
+          }
+          if (endRecord < 0) throw new Error('Não reconhecemos este ZIP. Baixe a exportação novamente pelo Instagram.');
+          if (view.getUint16(endRecord + 4, true) !== 0 || view.getUint16(endRecord + 6, true) !== 0) {
+            throw new Error('Este ZIP dividido em várias partes não é suportado.');
+          }
+          var entryCount = view.getUint16(endRecord + 10, true);
+          var directorySize = view.getUint32(endRecord + 12, true);
+          var directoryOffset = view.getUint32(endRecord + 16, true);
+          if (entryCount === 0xffff || directoryOffset === 0xffffffff || directorySize === 0xffffffff) {
+            throw new Error('Este ZIP usa um formato de arquivo grande ainda não suportado. Exporte apenas “Seguidores e seguindo”.');
+          }
+          if (directoryOffset + directorySize > zipBytes.byteLength || entryCount > 20000) {
+            throw new Error('A estrutura do ZIP parece inválida.');
+          }
+          var entries = [];
+          var position = directoryOffset;
+          for (var i = 0; i < entryCount; i++) {
+            if (position + 46 > zipBytes.byteLength || view.getUint32(position, true) !== 0x02014b50) {
+              throw new Error('Não foi possível ler a estrutura interna do ZIP.');
+            }
+            var flags = view.getUint16(position + 8, true);
+            var method = view.getUint16(position + 10, true);
+            var compressedSize = view.getUint32(position + 20, true);
+            var uncompressedSize = view.getUint32(position + 24, true);
+            var nameLength = view.getUint16(position + 28, true);
+            var extraLength = view.getUint16(position + 30, true);
+            var commentLength = view.getUint16(position + 32, true);
+            var localOffset = view.getUint32(position + 42, true);
+            var nameStart = position + 46;
+            var nameEnd = nameStart + nameLength;
+            if (nameEnd + extraLength + commentLength > zipBytes.byteLength) {
+              throw new Error('O índice interno do ZIP está incompleto.');
+            }
+            var name = new TextDecoder('utf-8').decode(zipBytes.slice(nameStart, nameEnd)).replace(/\\/g, '/');
+            var baseName = name.split('/').pop();
+            if (/^following(?:_\d+)?\.(?:json|html?)$/i.test(baseName) && !name.endsWith('/')) {
+              if (flags & 1) throw new Error('O arquivo following está protegido por senha. Envie uma exportação sem senha.');
+              if (method !== 0 && method !== 8) throw new Error('O ZIP usa um método de compactação não suportado.');
+              if (uncompressedSize > 25 * 1024 * 1024) throw new Error('A lista de seguindo ultrapassa 25 MB. Exporte somente “Seguidores e seguindo”.');
+              entries.push({
+                name:name,
+                method:method,
+                compressedSize:compressedSize,
+                uncompressedSize:uncompressedSize,
+                localOffset:localOffset
+              });
+            }
+            position = nameEnd + extraLength + commentLength;
+          }
+          if (!entries.length) {
+            throw new Error('Não encontramos following.json ou following.html. Na exportação do Instagram, selecione “Seguidores e seguindo” e formato JSON.');
+          }
+          var combined = [];
+          for (var j = 0; j < entries.length; j++) {
+            var textContent = await extractZipEntry(zipBytes, entries[j]);
+            var extracted = parseFollowingExport(textContent, entries[j].name);
+            extracted.forEach(function(handle) {
+              if (combined.indexOf(handle) === -1) combined.push(handle);
+            });
+          }
+          return combined;
         }
 
         function networkRandomIndex(length) {
@@ -530,7 +649,7 @@
 
         followingFile.addEventListener('change', function() {
           var file = followingFile.files && followingFile.files[0];
-          followingFileStatus.textContent = file ? file.name + ' · ' + (file.size / 1024).toFixed(1) + ' KB' : 'Nenhum arquivo selecionado · até 5 MB';
+          followingFileStatus.textContent = file ? file.name + ' · ' + (file.size / 1024).toFixed(1) + ' KB' : 'Nenhum arquivo selecionado · até 100 MB';
           networkMessage.textContent = '';
           networkMessage.classList.remove('error');
         });
@@ -560,14 +679,20 @@
             networkMessage.classList.add('error');
             return;
           }
-          if (file.size > 5 * 1024 * 1024) {
-            networkMessage.textContent = 'O arquivo ultrapassa o limite de 5 MB. Selecione somente following.json ou following.html.';
+          if (file.size > 100 * 1024 * 1024) {
+            networkMessage.textContent = 'O arquivo ultrapassa o limite de 100 MB. Exporte somente “Seguidores e seguindo” para manter o ZIP pequeno.';
             networkMessage.classList.add('error');
             return;
           }
           try {
-            var sourceText = await file.text();
-            var imported = parseFollowingExport(sourceText, file.name).filter(function(item) { return item !== handle; });
+            var imported;
+            if (file.name.toLowerCase().endsWith('.zip')) {
+              imported = await parseFollowingZip(file);
+            } else {
+              var sourceText = await file.text();
+              imported = parseFollowingExport(sourceText, file.name);
+            }
+            imported = imported.filter(function(item) { return item !== handle; });
             if (!imported.length) {
               throw new Error('Não encontramos perfis nessa lista. Confira se selecionou o arquivo following.json ou following.html.');
             }
@@ -592,7 +717,7 @@
           networkCurrentHandle = '';
           followingFile.value = '';
           networkConsent.checked = false;
-          followingFileStatus.textContent = 'Nenhum arquivo selecionado · até 5 MB';
+          followingFileStatus.textContent = 'Nenhum arquivo selecionado · até 100 MB';
           networkMessage.textContent = 'Lista e resultado removidos.';
           networkMessage.classList.remove('error');
           networkResult.hidden = true;
