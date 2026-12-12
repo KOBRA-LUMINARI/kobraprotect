@@ -30,16 +30,16 @@ Importe este repositório na Vercel. O projeto é estático e usa `index.html` c
 
 ## KOBRA NETWORK SCAN
 
-A interface permite informar um @ para personalizar a demonstração e, opcionalmente, importar a lista `following.json` ou `following.html` exportada pelo próprio titular da conta.
+O Network Scan permite informar um @ e importar uma lista de seguindo exportada pelo titular da conta ou por alguém que tenha autorizado o uso dos dados.
 
+- O usuário importa following.json ou following.html.
 - O arquivo é lido e processado somente no navegador.
 - O KOBRA não envia, armazena ou compartilha a lista importada.
-- O usuário confirma que é titular dos dados ou tem autorização para usá-los.
-- O sorteio seleciona um perfil da lista importada; o resultado representa a exportação, não uma consulta ao vivo.
-- Sem arquivo, a interface usa perfis fictícios e identifica claramente a simulação.
-- Não há scraping de perfis, acesso a contas privadas, coleta de senhas ou alegação de que uma conta fictícia segue o usuário.
+- O sorteio seleciona um perfil que consta na lista fornecida.
+- Sem uma lista válida, nenhum contato é inventado ou apresentado como resultado.
+- Não há scraping de perfis, acesso a contas privadas, coleta de senhas ou contorno das permissões da plataforma.
 
-A API documentada do Instagram/Meta disponibiliza campos de perfil e contagens como follows_count, mas não oferece uma lista geral de contas seguidas por qualquer perfil. Por isso, esta versão usa a exportação voluntária do titular em vez de contornar as permissões da plataforma.
+A API documentada do Instagram/Meta não oferece uma lista geral de contas seguidas por qualquer perfil. Por isso, esta versão usa uma exportação voluntária, em vez de simular acesso ao vivo.
 
 ## Privacidade do Network Scan
 

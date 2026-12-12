@@ -217,25 +217,25 @@
     <section class="shell section" id="rede">
       <div class="section-head">
         <div><div class="section-kicker">KOBRA NETWORK SCAN</div><h2>Descubra quem faz parte da sua rede.</h2></div>
-        <p class="section-desc">Digite um @ para personalizar a experiência. Para sortear uma pessoa que você realmente segue, importe sua lista oficial do Instagram. O arquivo é processado localmente no seu navegador.</p>
+        <p class="section-desc">Digite um @, importe sua lista de seguindo e descubra um contato aleatório da sua rede.</p>
       </div>
       <div class="network-shell">
         <section class="panel">
-          <div class="panel-title"><h3>Iniciar análise de rede</h3><span class="demo-tag">PRIVACIDADE LOCAL</span></div>
+          <div class="panel-title"><h3>Iniciar análise de rede</h3><span class="demo-tag">NETWORK SCAN</span></div>
           <form class="network-form" id="networkForm">
-            <label class="network-label" for="networkHandle">Seu @ do Instagram</label>
+            <label class="network-label" for="networkHandle">Perfil do Instagram</label>
             <div class="network-input-wrap">
               <span class="network-input-prefix">@</span>
               <input class="network-input" id="networkHandle" name="handle" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="seuusuario" aria-describedby="networkHandleHelp" required>
             </div>
-            <p class="network-help" id="networkHandleHelp">Use seu próprio perfil ou um perfil que você tenha autorização para analisar. A prévia do @ digitado não consulta nem verifica o Instagram.</p>
+            <p class="network-help" id="networkHandleHelp">Informe o perfil que deseja visualizar.</p>
             <div class="network-upload-box">
-              <label class="network-label" for="followingFile">Importar lista de pessoas que você segue <span style="color:#8af5d2;font-weight:500">(opcional)</span></label>
-              <p>Envie o arquivo <strong>following.json</strong> ou <strong>following.html</strong> extraído de “Baixar suas informações” no Instagram. Também aceitamos CSV ou TXT simples. Não envie o ZIP inteiro.</p>
+              <label class="network-label" for="followingFile">Lista de pessoas que segue</label>
+              <p>Selecione o arquivo <strong>following.json</strong> ou <strong>following.html</strong> da exportação do Instagram.</p>
               <input class="network-file" id="followingFile" type="file" accept=".json,.html,.htm,.csv,.txt,application/json,text/html,text/csv">
               <span class="network-file-status" id="followingFileStatus">Nenhum arquivo selecionado · até 5 MB</span>
             </div>
-            <label class="network-consent"><input id="networkConsent" type="checkbox"><span>Confirmo que a lista importada é minha ou que tenho autorização para utilizá-la. Entendo que o sorteio mostrará apenas um perfil da lista fornecida.</span></label>
+            <label class="network-consent"><input id="networkConsent" type="checkbox"><span>Confirmo que tenho autorização para utilizar esta lista.</span></label>
             <div class="network-form-actions">
               <button class="button button-primary" type="submit">Explorar minha rede <span aria-hidden="true">↗</span></button>
               <button class="button button-ghost" type="button" id="clearNetwork">Limpar dados</button>
@@ -248,37 +248,33 @@
           <div class="network-empty" id="networkEmpty">
             <div>
               <div class="network-empty-icon" aria-hidden="true">◎</div>
-              <strong>Sua rede começa aqui</strong>
-              <p>Digite um @ e inicie a demonstração. Importe sua lista para sortear um perfil real da sua própria exportação.</p>
+              <strong>Pronto para descobrir?</strong>
+              <p>Importe sua lista para sortear um contato e abrir o perfil selecionado.</p>
             </div>
           </div>
           <div class="network-result" id="networkResult" hidden>
             <div class="network-profile-summary">
               <div class="network-avatar" id="networkInitials">K</div>
-              <div><span class="network-overline">PERFIL INFORMADO</span><h3 id="networkHandlePreview">@seuusuario</h3><p>Identificador digitado · sem consulta externa</p><a class="network-profile-link" id="networkInputProfileLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir este perfil no Instagram ↗</a></div>
+              <div><span class="network-overline">PERFIL INFORMADO</span><h3 id="networkHandlePreview">@seuusuario</h3><p>Perfil selecionado para análise</p><a class="network-profile-link" id="networkInputProfileLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir este perfil no Instagram ↗</a></div>
             </div>
             <div class="network-divider"></div>
-            <div class="network-selected-heading"><strong>Contato selecionado</strong><span id="networkSelectionType">SIMULAÇÃO</span></div>
+            <div class="network-selected-heading"><strong>Contato selecionado</strong><span id="networkSelectionType">SORTEIO CONCLUÍDO</span></div>
             <div class="network-selected-card">
               <div class="network-avatar selected" id="networkSelectedInitials">01</div>
               <div class="network-selected-copy">
                 <span class="network-overline">PERFIL SORTEADO</span>
-                <h3 id="networkSelectedHandle">@contato.demo_01</h3>
-                <p id="networkSelectedDescription">Perfil fictício de demonstração</p>
-                <div class="network-selected-meta" id="networkSelectedMeta">Aguardando sorteio</div>
+                <h3 id="networkSelectedHandle">@contato</h3>
+                <p id="networkSelectedDescription">Contato encontrado na sua lista</p>
+                <div class="network-selected-meta" id="networkSelectedMeta">Selecionado aleatoriamente</div>
               </div>
             </div>
             <div class="network-actions">
               <a class="button button-ghost" id="networkOpenProfile" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir perfil no Instagram ↗</a>
-              <button class="button button-primary" type="button" id="networkRespin">Sortear outro</button>
+              <button class="button button-primary" type="button" id="networkRespin">Sortear outro contato</button>
             </div>
-            <p class="network-privacy-note" id="networkResultNote"><strong>Privacidade:</strong> os dados importados são processados apenas neste navegador.</p>
+            <p class="network-privacy-note" id="networkResultNote"><strong>Privacidade:</strong> sua lista é processada neste navegador.</p>
           </div>
         </section>
-      </div>
-      <div class="truth-grid" style="margin-top:16px">
-        <article class="truth good"><h3>Com sua lista exportada</h3><p>O KOBRA sorteia um perfil presente no arquivo que você escolheu. O resultado reflete a data da exportação, não uma consulta ao vivo.</p></article>
-        <article class="truth limit"><h3>Sem lista importada</h3><p>Mostramos uma demonstração com perfis fictícios. Nunca afirmamos que essas contas seguem, conhecem ou interagiram com o @ informado.</p></article>
       </div>
     </section>
 
@@ -429,9 +425,6 @@
         var networkModeBadge = document.getElementById('networkModeBadge');
         var networkImportedHandles = [];
         var networkCurrentHandle = '';
-        var networkCurrentMode = 'demo';
-        var networkSourceName = '';
-        var networkDemoHandles = ['contato.demo_01','rede.exemplo_02','perfil.teste_03','amostra.kobra_04','usuario.demo_05'];
 
         function cleanNetworkHandle(value) {
           var raw = String(value || '').trim();
@@ -452,10 +445,12 @@
           var lowerName = String(fileName || '').toLowerCase();
           if (lowerName.endsWith('.json') || /^\s*[\[{]/.test(sourceText)) {
             var parsed = JSON.parse(sourceText);
-            function walk(node, key) {
-              if (Array.isArray(node)) {
-                if (key && key.toLowerCase().indexOf('following') !== -1) {
-                  node.forEach(function(item) {
+            function collectFollowing(node) {
+              if (!node || typeof node !== 'object') return;
+              Object.keys(node).forEach(function(key) {
+                var child = node[key];
+                if (/following/i.test(key) && Array.isArray(child)) {
+                  child.forEach(function(item) {
                     if (item && typeof item === 'object') {
                       addCandidate(item.title);
                       addCandidate(item.href);
@@ -471,15 +466,12 @@
                       addCandidate(item);
                     }
                   });
+                } else {
+                  collectFollowing(child);
                 }
-                node.forEach(function(item) { walk(item, key); });
-              } else if (node && typeof node === 'object') {
-                Object.keys(node).forEach(function(childKey) { walk(node[childKey], childKey); });
-              } else if (typeof node === 'string' && key && (key === 'value' || key === 'href')) {
-                addCandidate(node);
-              }
+              });
             }
-            walk(parsed, '');
+            collectFollowing(parsed);
           } else if (lowerName.endsWith('.html') || lowerName.endsWith('.htm') || /<a[\s>]/i.test(sourceText)) {
             var documentData = new DOMParser().parseFromString(sourceText, 'text/html');
             documentData.querySelectorAll('a[href]').forEach(function(anchor) {
@@ -511,12 +503,11 @@
           return String(handle || 'K').slice(0, 2).toUpperCase();
         }
 
-        function showNetworkResult(handle, list, mode) {
+        function showNetworkResult(handle, list) {
           if (!list || !list.length) return;
           var index = networkRandomIndex(list.length);
           var selectedHandle = list[index];
           networkCurrentHandle = handle;
-          networkCurrentMode = mode;
           document.getElementById('networkHandlePreview').textContent = '@' + handle;
           document.getElementById('networkInitials').textContent = initialsForHandle(handle);
           var inputProfileLink = document.getElementById('networkInputProfileLink');
@@ -524,31 +515,17 @@
           inputProfileLink.hidden = false;
           document.getElementById('networkSelectedInitials').textContent = initialsForHandle(selectedHandle);
           document.getElementById('networkSelectedHandle').textContent = '@' + selectedHandle;
+          document.getElementById('networkSelectedDescription').textContent = 'Contato encontrado na sua lista';
+          document.getElementById('networkSelectedMeta').textContent = list.length + ' perfis na lista · 1 selecionado';
           var openProfile = document.getElementById('networkOpenProfile');
-          var note = document.getElementById('networkResultNote');
-          var selectionType = document.getElementById('networkSelectionType');
-          var description = document.getElementById('networkSelectedDescription');
-          var meta = document.getElementById('networkSelectedMeta');
-          if (mode === 'imported') {
-            networkModeBadge.textContent = 'LISTA IMPORTADA';
-            selectionType.textContent = 'LISTA LOCAL';
-            description.textContent = 'Encontrado na lista que você importou';
-            meta.textContent = 'Seleção ' + (index + 1) + ' de ' + list.length + ' · ' + networkSourceName;
-            openProfile.href = 'https://www.instagram.com/' + encodeURIComponent(selectedHandle) + '/';
-            openProfile.hidden = false;
-            note.innerHTML = '<strong>Privacidade:</strong> sorteio feito neste navegador a partir de sua exportação. A lista não foi enviada ao KOBRA PROTECT. O resultado pode estar desatualizado em relação ao Instagram.';
-          } else {
-            networkModeBadge.textContent = 'SIMULAÇÃO';
-            selectionType.textContent = 'PERFIL FICTÍCIO';
-            description.textContent = 'Contato fictício usado somente para demonstrar a experiência';
-            meta.textContent = 'Amostra demonstrativa · não pertence à sua rede';
-            openProfile.hidden = true;
-            openProfile.removeAttribute('href');
-            note.innerHTML = '<strong>Importante:</strong> esta conta é fictícia e não representa alguém seguido por @' + handle + '. Para sortear um contato real da sua lista, importe sua exportação do Instagram.';
-          }
+          openProfile.href = 'https://www.instagram.com/' + encodeURIComponent(selectedHandle) + '/';
+          openProfile.hidden = false;
+          document.getElementById('networkResultNote').textContent = 'Sua lista foi processada localmente e não foi enviada ao KOBRA.';
+          document.getElementById('networkSelectionType').textContent = 'SORTEIO CONCLUÍDO';
+          networkModeBadge.textContent = 'ANÁLISE CONCLUÍDA';
           networkEmpty.hidden = true;
           networkResult.hidden = false;
-          document.getElementById('networkRespin').textContent = mode === 'imported' ? 'Sortear outro contato' : 'Sortear outro exemplo';
+          document.getElementById('networkRespin').textContent = 'Sortear outro contato';
         }
 
         followingFile.addEventListener('change', function() {
@@ -561,6 +538,9 @@
         networkForm.addEventListener('submit', async function(event) {
           event.preventDefault();
           networkMessage.classList.remove('error');
+          networkResult.hidden = true;
+          networkEmpty.hidden = false;
+          networkModeBadge.textContent = 'AGUARDANDO';
           var handle = cleanNetworkHandle(networkInput.value);
           if (!handle) {
             networkMessage.textContent = 'Digite um @ válido do Instagram, sem espaços.';
@@ -569,61 +549,57 @@
             return;
           }
           var file = followingFile.files && followingFile.files[0];
-          if (file) {
-            if (!networkConsent.checked) {
-              networkMessage.textContent = 'Confirme que você tem autorização para usar a lista importada.';
-              networkMessage.classList.add('error');
-              return;
+          if (!file) {
+            networkMessage.textContent = 'Selecione sua lista de seguindo para iniciar o sorteio.';
+            networkMessage.classList.add('error');
+            followingFile.focus();
+            return;
+          }
+          if (!networkConsent.checked) {
+            networkMessage.textContent = 'Confirme que você tem autorização para utilizar esta lista.';
+            networkMessage.classList.add('error');
+            return;
+          }
+          if (file.size > 5 * 1024 * 1024) {
+            networkMessage.textContent = 'O arquivo ultrapassa o limite de 5 MB. Selecione somente following.json ou following.html.';
+            networkMessage.classList.add('error');
+            return;
+          }
+          try {
+            var sourceText = await file.text();
+            var imported = parseFollowingExport(sourceText, file.name).filter(function(item) { return item !== handle; });
+            if (!imported.length) {
+              throw new Error('Não encontramos perfis nessa lista. Confira se selecionou o arquivo following.json ou following.html.');
             }
-            if (file.size > 5 * 1024 * 1024) {
-              networkMessage.textContent = 'O arquivo ultrapassa o limite de 5 MB. Escolha somente following.json ou following.html.';
-              networkMessage.classList.add('error');
-              return;
-            }
-            try {
-              var sourceText = await file.text();
-              var imported = parseFollowingExport(sourceText, file.name).filter(function(item) { return item !== handle; });
-              if (!imported.length) {
-                throw new Error('Não encontramos perfis nessa lista. Escolha o arquivo following.json ou following.html da exportação do Instagram.');
-              }
-              networkImportedHandles = imported;
-              networkSourceName = file.name;
-              showNetworkResult(handle, networkImportedHandles, 'imported');
-              networkMessage.textContent = imported.length + ' perfis encontrados. Sorteio concluído localmente.';
-            } catch (error) {
-              networkMessage.textContent = error && error.message ? error.message : 'Não foi possível ler esse arquivo. Confira o formato e tente novamente.';
-              networkMessage.classList.add('error');
-              return;
-            }
-          } else {
+            networkImportedHandles = imported;
+            showNetworkResult(handle, networkImportedHandles);
+            networkMessage.textContent = imported.length + ' contatos encontrados. Sorteio concluído.';
+          } catch (error) {
             networkImportedHandles = [];
-            networkSourceName = '';
-            showNetworkResult(handle, networkDemoHandles, 'demo');
-            networkMessage.textContent = 'Demonstração personalizada pronta. Importe sua lista para sortear alguém que você realmente segue.';
+            networkMessage.textContent = error && error.message ? error.message : 'Não foi possível ler esse arquivo. Confira o formato e tente novamente.';
+            networkMessage.classList.add('error');
           }
         });
 
         document.getElementById('networkRespin').addEventListener('click', function() {
-          if (networkCurrentMode === 'imported' && networkImportedHandles.length) {
-            showNetworkResult(networkCurrentHandle, networkImportedHandles, 'imported');
-          } else if (networkCurrentHandle) {
-            showNetworkResult(networkCurrentHandle, networkDemoHandles, 'demo');
+          if (networkCurrentHandle && networkImportedHandles.length) {
+            showNetworkResult(networkCurrentHandle, networkImportedHandles);
           }
         });
 
         document.getElementById('clearNetwork').addEventListener('click', function() {
           networkImportedHandles = [];
-          networkSourceName = '';
           networkCurrentHandle = '';
-          networkCurrentMode = 'demo';
           followingFile.value = '';
           networkConsent.checked = false;
           followingFileStatus.textContent = 'Nenhum arquivo selecionado · até 5 MB';
-          networkMessage.textContent = 'Dados importados e resultado removidos desta sessão do navegador.';
+          networkMessage.textContent = 'Lista e resultado removidos.';
           networkMessage.classList.remove('error');
           networkResult.hidden = true;
           networkEmpty.hidden = false;
           networkModeBadge.textContent = 'AGUARDANDO';
+          document.getElementById('networkInputProfileLink').hidden = true;
+          document.getElementById('networkOpenProfile').hidden = true;
         });
       }
 
