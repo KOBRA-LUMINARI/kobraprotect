@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b0b">
+  <meta name="description" content="KOBRA PROTECT — privacidade digital, proteção de imagens e transparência sobre eventos de captura.">
+  <title>KOBRA PROTECT — Sua privacidade, sob seu controle</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{color-scheme:dark;--bg:#080b0b;--panel:#101615;--panel2:#141c1a;--line:rgba(196,220,211,.12);--muted:#9aa9a3;--text:#f2f7f4;--green:#00d7a0;--green2:#00a97d;--mint:#8af5d2;--gold:#d5b978;--radius:24px;--shadow:0 24px 80px rgba(0,0,0,.36)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 80% 5%,rgba(0,175,128,.13),transparent 33%),radial-gradient(ellipse at 5% 35%,rgba(28,85,69,.12),transparent 30%),var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .shell{width:min(1160px,calc(100% - 44px));margin:0 auto}
+    .topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;letter-spacing:.16em;font-family:Manrope,sans-serif;font-weight:800}
+    .brand-mark{width:38px;height:38px;border:1px solid rgba(0,215,160,.48);border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(0,215,160,.17),rgba(0,215,160,.02));box-shadow:0 0 28px rgba(0,215,160,.08)}
+    .brand-mark svg{width:23px;height:23px}
+    .brand small{display:block;color:#8da39a;font-size:8px;letter-spacing:.29em;font-weight:600;margin-top:2px}
+    .nav{display:flex;align-items:center;gap:30px;color:#b6c3bd;font-size:13px}
+    .nav a:hover{color:var(--mint)}
+    .top-actions{display:flex;align-items:center;gap:12px}
+    .status-pill,.eyebrow,.demo-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,215,160,.25);background:rgba(0,215,160,.07);color:#8af5d2;border-radius:99px;padding:8px 12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    .dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:13px;padding:13px 19px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s ease}
+    .button-primary{background:linear-gradient(135deg,#08dba5,#00a77c);color:#04130e;box-shadow:0 10px 35px rgba(0,215,160,.16)}
+    .button-primary:hover{transform:translateY(-2px);box-shadow:0 15px 42px rgba(0,215,160,.24)}
+    .button-ghost{border-color:var(--line);background:rgba(255,255,255,.025);color:#e7f0eb}
+    .button-ghost:hover{border-color:rgba(0,215,160,.45);background:rgba(0,215,160,.06)}
+    .hero{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:65px;padding:78px 0 76px}
+    .hero h1{font-family:Manrope,sans-serif;font-size:clamp(42px,5.5vw,68px);line-height:1.04;letter-spacing:-.055em;margin:22px 0 20px;font-weight:700;max-width:650px}
+    .hero h1 span{color:var(--green)}
+    .hero-copy{color:#aab9b2;font-size:16px;max-width:510px;line-height:1.8}
+    .hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 26px}
+    .hero-footnote{display:flex;gap:18px;flex-wrap:wrap;color:#82928b;font-size:11px}
+    .hero-footnote span{display:flex;align-items:center;gap:7px}
+    .hero-footnote svg{width:14px;height:14px;color:var(--green)}
+    .hero-visual{position:relative;max-width:470px;margin-left:auto;width:100%}
+    .glow{position:absolute;inset:12% 8%;background:rgba(0,215,160,.16);filter:blur(70px);border-radius:50%}
+    .visual-frame{position:relative;border:1px solid rgba(167,209,193,.2);background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));padding:13px;border-radius:30px;box-shadow:var(--shadow);transform:rotate(1deg)}
+    .visual-top{display:flex;justify-content:space-between;align-items:center;padding:7px 8px 13px;color:#b7c5be;font-size:11px}
+    .visual-top strong{color:#f2f7f4;font-weight:600}
+    .visual-frame img{display:block;width:100%;height:auto;border-radius:19px;border:1px solid rgba(255,255,255,.1)}
+    .floating-note{position:absolute;right:-28px;bottom:40px;border:1px solid rgba(0,215,160,.3);background:#0e1916;border-radius:16px;padding:13px 16px;box-shadow:var(--shadow);font-size:11px;color:#a8bbb2}
+    .floating-note strong{display:block;color:#eaf8f2;font-size:13px;margin-bottom:2px}
+    .floating-note .dot{display:inline-block;margin-right:7px}
+    .section{padding:72px 0;border-top:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}
+    .section-kicker{color:var(--green);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+    h2{font-family:Manrope,sans-serif;font-size:clamp(27px,3vw,38px);line-height:1.15;letter-spacing:-.04em;margin:9px 0 0}
+    .section-desc{color:var(--muted);max-width:510px;font-size:13px;line-height:1.75}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:0}
+    .stat{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border-radius:19px;padding:21px 22px;min-height:124px}
+    .stat-label{display:flex;align-items:center;gap:9px;color:#aab9b2;font-size:12px}
+    .stat-icon{width:30px;height:30px;border-radius:10px;background:rgba(0,215,160,.1);display:grid;place-items:center;color:var(--green)}
+    .stat-icon svg{width:16px;height:16px}
+    .stat-value{font-family:Manrope,sans-serif;font-size:31px;font-weight:700;letter-spacing:-.04em;margin-top:9px}
+    .stat-sub{font-size:10px;color:#74857d}
+    .dashboard{display:grid;grid-template-columns:1.4fr .8fr;gap:18px;align-items:stretch}
+    .panel{border:1px solid var(--line);background:linear-gradient(150deg,rgba(20,29,26,.95),rgba(12,17,16,.95));border-radius:22px;padding:23px;box-shadow:0 15px 45px rgba(0,0,0,.12)}
+    .panel-title{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+    .panel-title h3{font-family:Manrope,sans-serif;font-size:16px;margin:0;letter-spacing:-.02em}
+    .event{display:grid;grid-template-columns:158px 1fr;gap:20px;align-items:center;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);padding:13px;border-radius:17px}
+    .event-photo{width:100%;height:140px;object-fit:cover;object-position:center 36%;border-radius:12px}
+    .event-meta{display:flex;align-items:center;gap:8px;color:#9cafa5;font-size:10px;margin-bottom:8px}
+    .event-meta .alert-dot{width:7px;height:7px;background:#f2bd69;border-radius:50%}
+    .event h4{font-family:Manrope,sans-serif;font-size:17px;margin:0 0 6px}
+    .event p{color:#99aaa1;font-size:12px;margin:0 0 13px;line-height:1.65}
+    .event-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .event-time{font-size:10px;color:#778981}
+    .small-button{border:1px solid rgba(0,215,160,.35);background:rgba(0,215,160,.09);color:#8af5d2;padding:9px 14px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer}
+    .small-button:hover{background:rgba(0,215,160,.17)}
+    .protection-list{display:grid;gap:10px}
+    .protection-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+    .protection-row:last-child{border-bottom:0}
+    .protection-label{font-size:12px;font-weight:600}
+    .protection-sub{font-size:10px;color:#7f9188;margin-top:3px}
+    .switch{width:42px;height:24px;border:0;border-radius:99px;background:#36423d;padding:3px;cursor:pointer;flex:0 0 auto;transition:.2s}
+    .switch span{display:block;width:18px;height:18px;background:#c0ccc6;border-radius:50%;transition:.2s}
+    .switch[aria-checked="true"]{background:#00b887}
+    .switch[aria-checked="true"] span{transform:translateX(18px);background:#06251b}
+    .demo-note{font-size:10px;line-height:1.6;color:#809189;border:1px dashed rgba(255,255,255,.13);border-radius:12px;padding:11px 13px;margin-top:14px}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .feature{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:20px;padding:22px}
+    .feature-icon{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(0,215,160,.24);background:rgba(0,215,160,.08);color:var(--green);border-radius:13px;margin-bottom:17px}
+    .feature-icon svg{width:20px;height:20px}
+    .feature h3{font-family:Manrope,sans-serif;font-size:15px;margin:0 0 8px}
+    .feature p{font-size:12px;color:#97a79f;line-height:1.75;margin:0}
+    .feature .micro{display:inline-block;color:#79d9ba;font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-top:14px}
+    .split{display:grid;grid-template-columns:.95fr 1.05fr;gap:46px;align-items:center}
+    .concept-img{width:100%;display:block;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+    .bullet-list{display:grid;gap:14px;margin:25px 0 0}
+    .bullet{display:flex;gap:12px;color:#a8b8b0;font-size:12px;line-height:1.7}
+    .bullet svg{width:17px;height:17px;flex:0 0 auto;color:var(--green);margin-top:2px}
+    .truth-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:26px}
+    .truth{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:18px;padding:19px}
+    .truth h3{font-size:13px;margin:0 0 9px}
+    .truth p{font-size:11px;line-height:1.75;color:#97a79f;margin:0}
+    .truth.good h3{color:#8af5d2}
+    .truth.limit h3{color:#e7c889}
+    .cta{border:1px solid rgba(0,215,160,.23);background:radial-gradient(ellipse at 90% 0%,rgba(0,215,160,.13),transparent 40%),linear-gradient(135deg,#101b17,#0d1211);border-radius:25px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .cta h2{font-size:27px;margin:0 0 8px}
+    .cta p{font-size:12px;color:#9aa9a2;margin:0;max-width:540px}
+    footer{padding:30px 0 38px;color:#708078;font-size:10px;display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line)}
+    .footer-brand{color:#dce8e2;letter-spacing:.14em;font-family:Manrope,sans-serif;font-weight:800}
+    .modal-backdrop{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.76);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:22px}
+    .modal-backdrop.open{display:flex}
+    .modal{width:min(760px,100%);max-height:min(90vh,900px);overflow:auto;background:#101715;border:1px solid rgba(0,215,160,.25);border-radius:24px;box-shadow:0 30px 120px rgba(0,0,0,.65)}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;padding:21px 24px;border-bottom:1px solid var(--line)}
+    .modal-head h3{font-family:Manrope,sans-serif;margin:0;font-size:18px}
+    .close{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#dbe8e1;cursor:pointer;font-size:20px}
+    .modal-body{padding:23px}
+    .modal-intro{display:grid;grid-template-columns:145px 1fr;gap:18px;align-items:center;margin-bottom:22px}
+    .modal-intro img{width:145px;height:112px;object-fit:cover;object-position:center 34%;border-radius:13px}
+    .modal-intro h4{margin:7px 0 5px;font-family:Manrope,sans-serif;font-size:18px}
+    .modal-intro p{margin:0;color:#98aaa1;font-size:11px}
+    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .detail{padding:13px 14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);border-radius:13px}
+    .detail span{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#7e9087;margin-bottom:6px}
+    .detail strong{display:block;font-size:12px;color:#e4eee8;font-weight:600}
+    .explain{margin-top:17px;padding:15px;border-radius:14px;background:rgba(213,185,120,.07);border:1px solid rgba(213,185,120,.2);color:#c7b98f;font-size:11px;line-height:1.7}
+    .explain strong{color:#ead7a8}
+    .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:30;background:#14221c;border:1px solid rgba(0,215,160,.3);color:#c5f6e5;padding:12px 16px;border-radius:12px;font-size:11px;transition:.25s;box-shadow:var(--shadow)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.nav{display:none}.hero{grid-template-columns:1fr;gap:35px;padding:58px 0}.hero-visual{margin:0 auto;max-width:410px}.dashboard{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:28px}.section{padding:56px 0}}
+    @media(max-width:620px){.shell{width:min(100% - 28px,1160px)}.topbar{height:70px}.status-pill{font-size:8px;padding:7px 9px}.brand{font-size:12px}.brand-mark{width:34px;height:34px}.hero{padding:48px 0 55px}.hero h1{font-size:43px}.hero-copy{font-size:14px}.hero-buttons .button{flex:1}.floating-note{right:-4px;bottom:18px}.section-head{display:block}.section-desc{margin-top:12px}.stats{grid-template-columns:1fr;gap:10px}.stat{min-height:auto;padding:16px 18px}.stat-value{font-size:27px}.event{grid-template-columns:105px 1fr;gap:12px;padding:10px}.event-photo{height:128px}.event h4{font-size:14px}.event p{font-size:10px}.event-time{width:100%}.panel{padding:16px}.feature-grid{grid-template-columns:1fr}.truth-grid{grid-template-columns:1fr}.cta{display:block;padding:25px}.cta .button{margin-top:20px;width:100%}footer{display:block;line-height:2}.modal-backdrop{padding:10px}.modal-intro{grid-template-columns:100px 1fr;gap:12px}.modal-intro img{width:100px;height:100px}.modal-body{padding:15px}.modal-head{padding:16px}.detail-grid{grid-template-columns:1fr 1fr}.detail{padding:11px}.detail strong{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#" aria-label="KOBRA PROTECT início">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18V6l7 6 7-6v12M12 12v6" stroke="#00D7A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.8" cy="6.2" r="1.1" fill="#8AF5D2"/></svg></span>
+      <span>KOBRA PROTECT<small>PRIVACIDADE DIGITAL</small></span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#painel">Painel</a><a href="#recursos">Recursos</a><a href="#transparencia">Como funciona</a>
+    </nav>
+    <div class="top-actions"><span class="status-pill"><i class="dot"></i> PRÉVIA INTERATIVA</span></div>
+  </header>
+
+  <main>
+    <section class="shell hero">
+      <div>
+        <span class="eyebrow"><i class="dot"></i> PRIVACIDADE SOB SEU CONTROLE</span>
+        <h1>Sua vida digital merece uma <span>proteção</span> à altura.</h1>
+        <p class="hero-copy">Proteja suas imagens, reduza o rastreamento e entenda o que acontece com seu conteúdo. Uma central de privacidade pensada para devolver o controle às pessoas.</p>
+        <div class="hero-buttons">
+          <a class="button button-primary" href="#painel">Explorar painel <span aria-hidden="true">↗</span></a>
+          <a class="button button-ghost" href="#recursos">Conhecer recursos</a>
+        </div>
+        <div class="hero-footnote">
+          <span><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Transparência por padrão</span>
+          <span><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6v5.2c0 4.7 3.1 8.1 7.5 9.8 4.4-1.7 7.5-5.1 7.5-9.8V6L12 3Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> Sem promessas impossíveis</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="glow"></div>
+        <div class="visual-frame">
+          <div class="visual-top"><strong>Alerta de privacidade</strong><span>DEMONSTRAÇÃO · 10:47</span></div>
+          <img src="/assets/alerta-privacidade.webp" alt="Exemplo visual de alerta de captura de tela do KOBRA PROTECT">
+        </div>
+        <div class="floating-note"><strong><i class="dot"></i> Evento sinalizado</strong>Uma captura foi reportada no app de demonstração</div>
+      </div>
+    </section>
+
+    <section class="shell section" id="painel">
+      <div class="section-head">
+        <div><div class="section-kicker">CENTRAL DE CONTROLE</div><h2>Painel de privacidade</h2></div>
+        <p class="section-desc">Uma visão clara dos eventos e das camadas de proteção. Os números e registros abaixo são dados fictícios usados apenas para demonstrar a interface.</p>
+      </div>
+      <div class="stats">
+        <article class="stat"><div class="stat-label"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16v12H4zM8 7l1.5-3h5L16 7M9 13h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Capturas sinalizadas</div><div class="stat-value">04</div><div class="stat-sub">Eventos de demonstração</div></article>
+        <article class="stat"><div class="stat-label"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v5c0 5 3.3 8.3 8 10 4.7-1.7 8-5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>Rastreadores bloqueados</div><div class="stat-value">1.248</div><div class="stat-sub">Contagem ilustrativa semanal</div></article>
+        <article class="stat"><div class="stat-label"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="9" r="1.5" stroke="currentColor" stroke-width="1.5"/><path d="m5 17 5-5 3 3 2-2 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Imagens protegidas</div><div class="stat-value">28</div><div class="stat-sub">Itens de exemplo no perfil</div></article>
+      </div>
+      <div class="dashboard" style="margin-top:18px">
+        <section class="panel">
+          <div class="panel-title"><h3>Atividade recente</h3><span class="demo-tag">DADOS FICTÍCIOS</span></div>
+          <article class="event">
+            <img class="event-photo" src="/assets/foto-perfil.webp" alt="Foto de perfil de exemplo usada na demonstração">
+            <div>
+              <div class="event-meta"><i class="alert-dot"></i> CAPTURA SINALIZADA <span>•</span> FOTO DE PERFIL</div>
+              <h4>Captura de tela detectada</h4>
+              <p>O aplicativo compatível informou uma captura enquanto esta foto estava aberta em uma sessão autenticada.</p>
+              <div class="event-foot"><span class="event-time">12 dez 2026 · 10:47:32 (UTC−3)</span><button class="small-button" type="button" data-open-modal>Ver detalhes <span aria-hidden="true">↗</span></button></div>
+            </div>
+          </article>
+          <div class="demo-note">Este é um cenário ilustrativo. Nenhuma captura real foi detectada e nenhum usuário real foi identificado.</div>
+        </section>
+        <aside class="panel">
+          <div class="panel-title"><h3>Camadas de proteção</h3><span class="demo-tag">SIMULAÇÃO</span></div>
+          <div class="protection-list">
+            <div class="protection-row"><div><div class="protection-label">Bloqueio de anúncios</div><div class="protection-sub">Filtros no navegador ou DNS</div></div><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Bloqueio de anúncios" data-demo-toggle><span></span></button></div>
+            <div class="protection-row"><div><div class="protection-label">Bloqueio de rastreadores</div><div class="protection-sub">Redução de rastreamento entre sites</div></div><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Bloqueio de rastreadores" data-demo-toggle><span></span></button></div>
+            <div class="protection-row"><div><div class="protection-label">Avisos de captura</div><div class="protection-sub">Eventos reportados pelo app</div></div><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Avisos de captura" data-demo-toggle><span></span></button></div>
+          </div>
+          <div class="demo-note">Os controles acima demonstram a experiência visual. Eles ainda não ativam filtros, permissões ou monitoramento no dispositivo.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="shell section" id="recursos">
+      <div class="section-head">
+        <div><div class="section-kicker">PROTEÇÃO EM CAMADAS</div><h2>Privacidade que você consegue entender.</h2></div>
+        <p class="section-desc">O KOBRA PROTECT reúne ferramentas diferentes em uma experiência simples, sem esconder limitações técnicas nem transformar dados pessoais em produto.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16v12H4zM8 7l1.5-3h5L16 7M9 13h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Alertas de captura</h3><p>Registre eventos de captura quando o sistema operacional ou o aplicativo nativo disponibilizar esse sinal.</p><span class="micro">Android e iOS com limites</span></article>
+        <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6v5.2c0 4.7 3.1 8.1 7.5 9.8 4.4-1.7 7.5-5.1 7.5-9.8V6L12 3Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Bloqueio de rastreadores</h3><p>Reduza scripts de rastreamento, cookies de terceiros e conexões conhecidas por coletar dados entre sites.</p><span class="micro">Extensão ou filtro de rede</span></article>
+        <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 8h18M6 4h12M5 12h14v8H5zM9 15h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Bloqueador de anúncios</h3><p>Filtros para anúncios invasivos, pop-ups e domínios maliciosos, com lista de permissões controlada pela pessoa.</p><span class="micro">Navegador, DNS ou VPN local</span></article>
+      </div>
+    </section>
+
+    <section class="shell section">
+      <div class="split">
+        <div>
+          <div class="section-kicker">A EXPERIÊNCIA</div>
+          <h2>Um alerta. Uma explicação. Nenhuma adivinhação.</h2>
+          <p class="section-desc" style="margin-top:14px">O visual mantém a referência que criamos: interface escura, verde esmeralda e a foto em destaque. No evento, a ação principal é <strong style="color:#eaf5ef">Ver detalhes</strong> — sem um botão extra de “Proteger fotos” ocupando o lugar.</p>
+          <div class="bullet-list">
+            <div class="bullet"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Foto que recebeu a captura, com data e hora do evento reportado.</span></div>
+            <div class="bullet"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Conta autenticada e sessão que estava visualizando o conteúdo, quando disponíveis.</span></div>
+            <div class="bullet"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Modelo do dispositivo, sistema e versão do app, conforme permissões e dados fornecidos pelo próprio dispositivo.</span></div>
+          </div>
+        </div>
+        <div><img class="concept-img" src="/assets/conceito-privacidade.webp" alt="Três telas conceituais do KOBRA PROTECT: privacidade, alerta de captura e bloqueador de anúncios"></div>
+      </div>
+    </section>
+
+    <section class="shell section" id="transparencia">
+      <div class="section-head">
+        <div><div class="section-kicker">TECNOLOGIA SEM PROMESSAS FALSAS</div><h2>O que dá para detectar de verdade?</h2></div>
+        <p class="section-desc">O detalhe mais importante do produto é separar o que foi confirmado pelo dispositivo daquilo que não temos como saber.</p>
+      </div>
+      <div class="truth-grid">
+        <article class="truth good"><h3>O que podemos registrar</h3><p>Data e hora do sinal, foto exibida, conta autenticada, sessão, app e informações técnicas do dispositivo quando o sistema operacional as disponibiliza.</p></article>
+        <article class="truth limit"><h3>O que não podemos afirmar</h3><p>Não é possível provar quem segurava o aparelho, identificar uma pessoa que fotografou a tela com outro celular ou detectar todos os prints feitos em qualquer site.</p></article>
+        <article class="truth good"><h3>Android</h3><p>Um app nativo pode usar recursos do Android para detectar determinadas capturas em versões compatíveis e também pode impedir capturas em telas protegidas usando mecanismos do sistema.</p></article>
+        <article class="truth limit"><h3>iPhone e navegador</h3><p>No iOS, o app pode receber uma notificação depois que a captura acontece, mas não impedir todos os casos. Uma página web comum não recebe um sinal universal e confiável de screenshot.</p></article>
+      </div>
+      <div class="demo-note" style="margin-top:17px">Privacidade por padrão: os registros devem ser mínimos, protegidos, com retenção configurável e acesso restrito. O KOBRA PROTECT não deve coletar conteúdo pessoal desnecessário.</div>
+    </section>
+
+    <section class="shell section">
+      <div class="cta">
+        <div><h2>Proteção real começa com transparência.</h2><p>Esta entrega é um protótipo visual interativo. A próxima etapa é conectar o painel a uma extensão de navegador, aplicativos nativos e uma API segura para registrar eventos reais.</p></div>
+        <a class="button button-primary" href="#painel">Explorar demonstração ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <div><div class="footer-brand">KOBRA PROTECT</div><div>Privacidade digital, com transparência.</div></div>
+    <div>Protótipo de interface · Dados de demonstração · 2026</div>
+  </footer>
+
+  <div class="modal-backdrop" id="eventModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><h3 id="modalTitle">Detalhes do evento</h3><button class="close" type="button" data-close-modal aria-label="Fechar">×</button></div>
+      <div class="modal-body">
+        <div class="modal-intro">
+          <img src="/assets/foto-perfil.webp" alt="Foto de perfil ilustrativa">
+          <div><span class="demo-tag">EVENTO DEMONSTRATIVO</span><h4>Captura de tela sinalizada</h4><p>Foto de perfil · Evento reportado por um app nativo compatível</p></div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail"><span>Data</span><strong>12 de dezembro de 2026</strong></div>
+          <div class="detail"><span>Horário</span><strong>10:47:32 · UTC−3</strong></div>
+          <div class="detail"><span>Conta associada à sessão</span><strong>Marina Alves · @marina.alves</strong></div>
+          <div class="detail"><span>Dispositivo reportado</span><strong>Samsung Galaxy S24 Ultra</strong></div>
+          <div class="detail"><span>Sistema operacional</span><strong>Android 15</strong></div>
+          <div class="detail"><span>Aplicativo</span><strong>KOBRA PROTECT · versão demo</strong></div>
+          <div class="detail"><span>Tipo de conteúdo</span><strong>Foto do perfil</strong></div>
+          <div class="detail"><span>Origem do sinal</span><strong>API de captura do Android</strong></div>
+        </div>
+        <div class="explain"><strong>Importante sobre a identificação</strong><br>Este exemplo associa o evento à conta e ao dispositivo da sessão que estava visualizando a foto. Isso não prova quem estava segurando o aparelho nem quem pressionou o botão de captura. Os dados acima são fictícios e servem apenas para demonstrar como o histórico poderá aparecer.</div>
+        <div class="modal-actions"><button class="button button-ghost" type="button" data-close-modal>Fechar detalhes</button></div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Prévia visual: nenhuma proteção real foi ativada.</div>
+  <script>
+    (function(){
+      var modal = document.getElementById('eventModal');
+      var toast = document.getElementById('toast');
+      var toastTimer;
+      function openModal(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+      function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+      document.querySelectorAll('[data-open-modal]').forEach(function(btn){btn.addEventListener('click',openModal);});
+      document.querySelectorAll('[data-close-modal]').forEach(function(btn){btn.addEventListener('click',closeModal);});
+      modal.addEventListener('click',function(event){if(event.target===modal)closeModal();});
+      document.addEventListener('keydown',function(event){if(event.key==='Escape')closeModal();});
+      function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},2800);}
+      document.querySelectorAll('[data-demo-toggle]').forEach(function(toggle){
+        toggle.addEventListener('click',function(){
+          var active=toggle.getAttribute('aria-checked')==='true';
+          toggle.setAttribute('aria-checked',active?'false':'true');
+          showToast('Prévia visual: este controle ainda não altera as configurações do dispositivo.');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
